@@ -4,7 +4,7 @@ Some of the katas I plan to do:
 
 * [Git rebase I (Syncing a fork)](https://github.com/blndcat/21-day-challenge/wiki/Git-rebase-I-(Syncing-a-fork))
 * Git rebase II (git rebase -i)
-* RSpec set-up and smoke test I (ruby)
+* [RSpec set-up and smoke test I (ruby)](https://github.com/blndcat/21-day-challenge/wiki/RSpec-set-up-and-smoke-test-I-(ruby))
 * RSpec set-up and smoke test II (rails)
 * Hello World of TDD
 * Vagrant set-up
