@@ -1,14 +1,42 @@
-The most basic of RSpec examples. Basically just getting it up and running and doing a smoke test. The purpose is to practice this so that it is so natural so that any ruby program I write will start this way.
+This kata is to set-up RSpec and Guard so that an efficient TDD cycle is ready.  First RSpec is set-up and tested, then Guard is set-up and also tested
 
-Most of this is basic kata is derived from http://blog.codeship.com/install-rspec-tutorial/ except that that article is a little out of date so some things changed in the mean time.
+Source partly from: http://blog.codeship.com/install-rspec-tutorial/ and also from http://code.tutsplus.com/tutorials/testing-your-ruby-code-with-guard-rspec-pry--cms-19974 (Note: various changes were made.)
 
-Here is a record of what I did
 
-mkdir ruby-app cd ruby-app
+## Kata Steps
 
-vi Gemfile
+* Create ruby-app dir
+* Create Gemfile, .ruby-version files
+* Install bundler if not installed for the ruby version set
+* Install gems via bundler
 
-added line: gem 'rspec' but also added line: source 'https://rubygems.org'
+* Create .rspec file, lib and spec dirs
+* Create first spec file spec/app_spec.rb
+* ^^^^^ key step above ^^^^^
+* Run rspec
+* Solve errors one at a time, rerun rspec manually until green
+[finished rspec step]
+
+* setup guard by editing Gemfile and installing via bundler
+* Create Guardfile
+* ^^^^^ key step above ^^^^^
+* open new tmux pane, run guard -c
+* edit spec/app_spec.rb set true to false, save to smoke test
+* revert change
+* delete all the contents of lib/app.rb, recreate each step by red, green, refactor
+[finished guard step]
+
+## Detailed steps
+
+`mkdir ruby-app` 
+`cd ruby-app`
+
+`vi Gemfile`
+
+added lines:
+ 
+source 'https://rubygems.org'
+gem 'rspec' 
 
 vi .ruby-version set it to 2.1.5 (no particular reason apart from I use many versions and know I have bundler installed for 2.1.5)
 
@@ -23,6 +51,12 @@ since no complaints, went on with article so that complaints would come :)
 vi spec/app_spec.rb
 
 added lines from test example in the article but changed the assertion to RSpec 3 expect style i.e.
+
+    describe App do
+      it "should launch" do
+        App.launch.should be_true
+      end
+    end
 
 instead of App.launch.should be_true I used expect(App.launch).to be true
 
@@ -40,7 +74,22 @@ so added the line true inside the self.launch method
 
 ran rspec got green pass
 
-[finished]
+[finished Rspec step]
+
+Guardfile contents
+
+    guard :rspec, cmd: "bundle exec rspec" do
+      # watch /lib/ files
+      watch(%r{^lib/(.+).rb$}) do |m|
+        "spec/#{m[1]}_spec.rb"
+      end
+ 
+
+    # watch /spec/ files
+     watch(%r{^spec/(.+).rb$}) do |m|
+        "spec/#{m[1]}.rb"
+     end
+    end
 
 In my next run through this kata, I think I will:
 
