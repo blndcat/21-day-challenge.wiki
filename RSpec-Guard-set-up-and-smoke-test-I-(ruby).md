@@ -54,7 +54,7 @@ added lines from test example in the article but changed the assertion to RSpec 
 
     describe App do
       it "should launch" do
-        App.launch.should be_true
+        expect(App.launch).to be true
       end
     end
 
